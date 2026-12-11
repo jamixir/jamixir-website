@@ -1,28 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jamixir - JAM + Elixir</title>
-    <meta name="description" content="Jamixir is a hands-on implementation of the JAM blockchain protocol in Elixir, turning formal specs into functional code for real-world builders." />
+    <title>Jamixir · a JAM node built in Elixir</title>
+    <meta name="description" content="JAM is Polkadot's next chapter: one shared supercomputer where anyone can deploy code. Jamixir is a JAM node built in Elixir. It runs services, makes blocks and runs DOOM. Download it and run a node." />
     <meta name="author" content="Jamixir" />
-    
-    <!-- Google Fonts -->
+    <link rel="canonical" href="https://jamixir.org/" />
+
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.classList.remove("dark");
+          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#ffffff");
+        }
+      } catch (e) {}
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" href="/fonts/cmu-serif-bold.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Favicon -->
-    <link rel="icon" href="/lovable-uploads/38efae7b-2eb7-4944-bdd4-28c87cae0e36.png" type="image/png">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="theme-color" content="#262626">
 
-    <meta property="og:title" content="Jamixir - JAM Protocol in Elixir" />
-    <meta property="og:description" content="Jamixir is a hands-on implementation of the JAM blockchain protocol in Elixir, turning formal specs into functional code for real-world builders." />
+    <meta property="og:site_name" content="Jamixir" />
+    <meta property="og:title" content="Jamixir · a JAM node built in Elixir" />
+    <meta property="og:description" content="Run JAM, Polkadot's next chapter, on your own machine. One of the fastest JAM nodes, with an Elixir SDK and DOOM on chain." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:url" content="https://jamixir.org/" />
+    <meta property="og:image" content="https://jamixir.org/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@jamixir" />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:title" content="Jamixir · a JAM node built in Elixir" />
+    <meta name="twitter:description" content="Run JAM, Polkadot's next chapter, on your own machine. One of the fastest JAM nodes, with an Elixir SDK." />
+    <meta name="twitter:image" content="https://jamixir.org/og-image.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Jamixir",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux",
+        "description": "A JAM node built in Elixir, with a Rust PVM.",
+        "url": "https://jamixir.org/",
+        "downloadUrl": "https://github.com/jamixir/jamixir-releases/releases",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
 
   <body>

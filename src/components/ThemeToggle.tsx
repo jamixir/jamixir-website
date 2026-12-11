@@ -1,16 +1,25 @@
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+
+const storedDark = (): boolean => {
+  try {
+    return localStorage.getItem("theme") !== "light";
+  } catch {
+    return true;
+  }
+};
 
 export const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(storedDark);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (isDark) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
+    document.documentElement.classList.toggle("dark", isDark);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#262626" : "#ffffff");
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch {
+      // private mode: the choice lasts for this page only
     }
   }, [isDark]);
 
@@ -19,9 +28,9 @@ export const ThemeToggle = () => {
       variant="ghost"
       size="icon"
       onClick={() => setIsDark(!isDark)}
-      className="text-muted-foreground hover:text-foreground"
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
     >
-      {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+      {isDark ? <Sun className="!size-5" /> : <Moon className="!size-5" />}
     </Button>
   );
 };

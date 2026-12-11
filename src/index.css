@@ -2,117 +2,123 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* The design system is described in DESIGN.md. Colors are HSL triplets. */
+
+@font-face {
+  font-family: "CMU Serif";
+  src: url("/fonts/cmu-serif-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CMU Serif";
+  src: url("/fonts/cmu-serif-roman.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 @layer base {
+  /* Light: the Gray Paper's print version, black on white */
   :root {
-    /* Jamixir Brand Colors - Light Mode */
-    --background: 315 30% 98%;
-    --foreground: 280 20% 10%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
 
-    --card: 320 25% 96%;
-    --card-foreground: 280 20% 15%;
+    --card: 0 0% 97%;
+    --card-foreground: 0 0% 9%;
 
-    --popover: 320 25% 96%;
-    --popover-foreground: 280 20% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
 
-    --primary: 280 65% 55%;
-    --primary-foreground: 320 30% 98%;
-    --primary-glow: 295 70% 65%;
+    --primary: 293 72% 40%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 293 72% 40%;
 
-    --secondary: 295 35% 85%;
-    --secondary-foreground: 280 40% 25%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 9%;
 
-    --muted: 310 20% 92%;
-    --muted-foreground: 280 15% 55%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 36%;
 
-    --accent: 305 60% 70%;
-    --accent-foreground: 280 30% 15%;
+    --accent: 0 0% 93%;
+    --accent-foreground: 0 0% 9%;
 
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 320 30% 98%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 310 25% 88%;
-    --input: 310 25% 88%;
-    --ring: 280 65% 55%;
+    --border: 0 0% 84%;
+    --input: 0 0% 84%;
+    --ring: 293 72% 40%;
 
-    --radius: 0.75rem;
+    /* code panes stay dark in both themes */
+    --panel: 0 0% 10%;
+    --panel-foreground: 0 0% 90%;
+    --panel-muted: 0 0% 64%;
+    --panel-border: 0 0% 22%;
+    --tag: 296 84% 72%;
 
-    /* Brand Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(280 65% 55%), hsl(295 70% 65%));
-    --gradient-accent: linear-gradient(180deg, hsl(295 35% 85%), hsl(310 40% 90%));
-    --gradient-hero: linear-gradient(135deg, hsl(280 45% 25%), hsl(295 40% 35%));
-    
-    /* Shadows */
-    --shadow-primary: 0 10px 30px -5px hsl(280 65% 55% / 0.3);
-    --shadow-glow: 0 0 40px hsl(295 70% 65% / 0.4);
+    --done: 160 84% 26%;
+    /* speed chart: Jamixir against the rest, checked with the dataviz palette validator */
+    --chart-accent: 293 72% 40%;
+    --chart-muted: 0 0% 56%;
+    /* the logo's petals, a little deeper on white */
+    --petal-1: 300 80% 62%;
+    --petal-2: 277 75% 68%;
+    --petal-3: 258 80% 64%;
+    --petal-4: 300 70% 82%;
+    --progress: 32 95% 34%;
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --radius: 0.25rem;
   }
 
+  /* Dark: the Gray Paper's own page, gray 0.15 with white text */
   .dark {
-    /* Jamixir Brand Colors - Dark Mode */
-    --background: 280 25% 8%;
-    --foreground: 295 20% 95%;
+    --background: 0 0% 15%;
+    --foreground: 0 0% 96%;
 
-    --card: 280 20% 12%;
-    --card-foreground: 295 15% 90%;
+    --card: 0 0% 13%;
+    --card-foreground: 0 0% 96%;
 
-    --popover: 280 20% 12%;
-    --popover-foreground: 295 15% 90%;
+    --popover: 0 0% 13%;
+    --popover-foreground: 0 0% 96%;
 
-    --primary: 295 70% 65%;
-    --primary-foreground: 280 30% 10%;
-    --primary-glow: 280 75% 75%;
+    --primary: 296 84% 72%;
+    --primary-foreground: 0 0% 10%;
+    --primary-glow: 296 84% 72%;
 
-    --secondary: 280 25% 18%;
-    --secondary-foreground: 295 20% 85%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 0 0% 96%;
 
-    --muted: 280 20% 15%;
-    --muted-foreground: 280 10% 65%;
+    --muted: 0 0% 19%;
+    --muted-foreground: 0 0% 72%;
 
-    --accent: 305 60% 60%;
-    --accent-foreground: 280 25% 95%;
+    --accent: 0 0% 21%;
+    --accent-foreground: 0 0% 96%;
 
-    --destructive: 0 75% 55%;
-    --destructive-foreground: 280 25% 95%;
+    --destructive: 0 75% 62%;
+    --destructive-foreground: 0 0% 10%;
 
-    --border: 280 20% 18%;
-    --input: 280 20% 18%;
-    --ring: 295 70% 65%;
+    --border: 0 0% 29%;
+    --input: 0 0% 29%;
+    --ring: 296 84% 72%;
 
-    /* Dark Mode Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(295 70% 65%), hsl(280 75% 75%));
-    --gradient-accent: linear-gradient(180deg, hsl(280 25% 18%), hsl(280 20% 25%));
-    --gradient-hero: linear-gradient(135deg, hsl(280 30% 15%), hsl(295 35% 20%));
-    
-    /* Dark Mode Shadows */
-    --shadow-primary: 0 10px 30px -5px hsl(295 70% 65% / 0.4);
-    --shadow-glow: 0 0 60px hsl(280 75% 75% / 0.3);
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --panel: 0 0% 10%;
+    --panel-foreground: 0 0% 90%;
+    --panel-muted: 0 0% 64%;
+    --panel-border: 0 0% 24%;
+    --tag: 296 84% 72%;
+
+    --done: 158 64% 58%;
+    --chart-accent: 297 70% 59%;
+    --chart-muted: 0 0% 56%;
+    /* the logo's petals: #f868f8, #d090f8, #9870f8, #f8d0f8 */
+    --petal-1: 300 91% 69%;
+    --petal-2: 277 88% 77%;
+    --petal-3: 258 91% 71%;
+    --petal-4: 300 74% 89%;
+    --progress: 43 96% 60%;
   }
 }
 
@@ -121,36 +127,183 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground font-inter;
-  }
-
   html {
-    @apply dark;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: hsl(var(--border)) transparent;
   }
 
-  /* Custom utility classes */
-  .gradient-primary {
-    background: var(--gradient-primary);
-  }
-  
-  .gradient-hero {
-    background: var(--gradient-hero);
+  body {
+    @apply bg-background font-sans text-base leading-relaxed text-foreground antialiased sm:text-[17px];
   }
 
-  .shadow-primary {
-    box-shadow: var(--shadow-primary);
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-bold;
+    text-wrap: balance;
   }
 
-  .shadow-glow {
-    box-shadow: var(--shadow-glow);
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
   }
 
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  code,
+  pre,
   .font-mono {
-    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "calt" 0;
   }
 
-  .font-inter {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  pre {
+    scrollbar-color: hsl(var(--panel-border)) transparent;
+  }
+
+  /* only on figures: Inter's tabular hyphen is as wide as a digit */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* once the figure is in view, the shared formula number lights up in the paper, then in the code */
+  .tag-mark {
+    background-image: linear-gradient(hsl(var(--tag) / 0.3), hsl(var(--tag) / 0.3));
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+  }
+
+  .in-view .tag-mark {
+    animation: tag-sweep 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms forwards;
+  }
+
+  .in-view .tag-mark-late {
+    animation-delay: 700ms;
+  }
+
+  @keyframes tag-sweep {
+    to {
+      background-size: 100% 100%;
+    }
+  }
+
+  .rise {
+    animation: rise 560ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  /* the hero network: gossip runs along the links and the newest block pulses */
+  .net-flow {
+    animation: net-flow 1.6s linear infinite;
+  }
+
+  @keyframes net-flow {
+    to {
+      stroke-dashoffset: -32;
+    }
+  }
+
+  .net-pulse {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: net-pulse 2.4s ease-out infinite;
+  }
+
+  @keyframes net-pulse {
+    from {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.4);
+    }
+  }
+
+  /* the big rosette by the closing call turns very slowly */
+  .spin-slow {
+    animation: spin-slow 120s linear infinite;
+  }
+
+  @keyframes spin-slow {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  /* the cores of the JAM diagram take turns */
+  .core-blink {
+    animation: core-blink 2.4s ease-in-out infinite;
+  }
+
+  @keyframes core-blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+}
+
+/* KaTeX's own stylesheet is unlayered and comes later, hence the extra class on each rule */
+.tex .katex {
+  font-size: 0.9em;
+}
+
+@media (min-width: 400px) {
+  .tex .katex {
+    font-size: 0.98em;
+  }
+}
+
+.tex .katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+.tex .katex-display.fleqn > .katex {
+  padding-left: 0;
+}
+
+.tex-inline .katex {
+  font-size: 1.05em;
+}
+
+@media (min-width: 640px) {
+  .tex .katex {
+    font-size: 1.1em;
   }
 }

@@ -1,27 +1,22 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
+const NotFound = () => (
+  <main className="flex min-h-screen items-center justify-center bg-background px-5">
+    <div className="text-center">
+      <img src="/images/logo-tile.png" alt="" width={56} height={56} className="mx-auto h-14 w-14 rounded-lg" />
+      <h1 className="mt-8 text-4xl">No block at this slot</h1>
+      <p className="mt-3 text-muted-foreground">The page you asked for does not exist (404).</p>
+      <div className="mt-8 flex justify-center gap-3">
+        <Button asChild>
+          <Link to="/">Home</Link>
+        </Button>
+        <Button variant="outline" asChild>
+          <Link to="/run">Run a node</Link>
+        </Button>
       </div>
     </div>
-  );
-};
+  </main>
+);
 
 export default NotFound;

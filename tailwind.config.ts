@@ -12,15 +12,21 @@ export default {
 	theme: {
 		container: {
 			center: true,
-			padding: '2rem',
+			padding: {
+				DEFAULT: '1.25rem',
+				sm: '1.5rem',
+				lg: '2.5rem'
+			},
 			screens: {
-				'2xl': '1400px'
+				'2xl': '1320px'
 			}
 		},
 		extend: {
 			fontFamily: {
+				sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
 				inter: ['Inter', 'system-ui', 'sans-serif'],
-				mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
+				serif: ['"CMU Serif"', '"Latin Modern Roman"', '"Computer Modern Serif"', 'Georgia', 'serif'],
+				mono: ['"JetBrains Mono"', '"Fira Code"', 'Consolas', 'monospace'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',
@@ -57,6 +63,25 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
+				panel: {
+					DEFAULT: 'hsl(var(--panel))',
+					foreground: 'hsl(var(--panel-foreground))',
+					muted: 'hsl(var(--panel-muted))',
+					border: 'hsl(var(--panel-border))'
+				},
+				tag: 'hsl(var(--tag))',
+				chart: {
+					accent: 'hsl(var(--chart-accent))',
+					muted: 'hsl(var(--chart-muted))'
+				},
+				petal: {
+					1: 'hsl(var(--petal-1))',
+					2: 'hsl(var(--petal-2))',
+					3: 'hsl(var(--petal-3))',
+					4: 'hsl(var(--petal-4))'
+				},
+				done: 'hsl(var(--done))',
+				progress: 'hsl(var(--progress))',
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -70,8 +95,11 @@ export default {
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
-				md: 'calc(var(--radius) - 2px)',
-				sm: 'calc(var(--radius) - 4px)'
+				md: 'calc(var(--radius) - 1px)',
+				sm: 'calc(var(--radius) - 2px)'
+			},
+			maxWidth: {
+				measure: '68ch'
 			},
 			keyframes: {
 				'accordion-down': {
