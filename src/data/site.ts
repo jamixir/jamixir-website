@@ -76,23 +76,24 @@ export const doomRun = [
 
 export type Contender = { rank: number; name: string | null; ms: number };
 
-// Block import benchmark of 10 December 2026: each implementation's published fuzzer image, one at a
-// time on one machine, over the public jam-test-vectors traces. ms is the geometric mean, over the 8
-// trace sets, of the median import time. Other implementations are shown by rank only.
+// Block import benchmark on one machine over the public jam-test-vectors traces, one implementation at a
+// time. Score of a trace set: 35% p50, 25% p90, 20% mean, 10% p99, 10% std dev of the import time; ms is
+// the geometric mean over the 8 sets. Jamixir: development build 93b3e8c with the recompiler; the others:
+// their published fuzzer images. Other implementations are shown by rank only.
 export const speed = {
-  date: "10 December 2026",
+  measured: { jamixir: "11 December 2026", others: "10 December 2026" },
   implementations: 10,
   rows: [
-    { rank: 1, name: null, ms: 0.65 },
-    { rank: 2, name: null, ms: 1.53 },
-    { rank: 3, name: "Jamixir", ms: 3.39 },
-    { rank: 4, name: null, ms: 5.18 },
-    { rank: 5, name: null, ms: 9.02 },
-    { rank: 6, name: null, ms: 11.71 },
-    { rank: 7, name: null, ms: 23.51 },
-    { rank: 8, name: null, ms: 23.6 },
-    { rank: 9, name: null, ms: 32.48 },
-    { rank: 10, name: null, ms: 77.31 },
+    { rank: 1, name: null, ms: 1.34 },
+    { rank: 2, name: null, ms: 2.93 },
+    { rank: 3, name: "Jamixir", ms: 3.25 },
+    { rank: 4, name: null, ms: 8.96 },
+    { rank: 5, name: null, ms: 22.31 },
+    { rank: 6, name: null, ms: 32.2 },
+    { rank: 7, name: null, ms: 35.56 },
+    { rank: 8, name: null, ms: 40.45 },
+    { rank: 9, name: null, ms: 71.31 },
+    { rank: 10, name: null, ms: 120.53 },
   ] satisfies Contender[],
 };
 

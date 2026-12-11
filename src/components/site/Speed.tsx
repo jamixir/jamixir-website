@@ -6,11 +6,10 @@ import { table } from "./table";
 import { links, speed } from "@/data/site";
 
 // log scale, so a node twice as fast is the same step anywhere on the axis
-const MIN = 0.5;
-const MAX = 100;
+const MIN = 1;
+const MAX = 200;
 const x = (ms: number) => ((Math.log10(ms) - Math.log10(MIN)) / (Math.log10(MAX) - Math.log10(MIN))) * 100;
 const ticks = [
-  { ms: 0.5, major: false },
   { ms: 1, major: true },
   { ms: 2, major: false },
   { ms: 5, major: false },
@@ -18,16 +17,18 @@ const ticks = [
   { ms: 20, major: false },
   { ms: 50, major: false },
   { ms: 100, major: true },
+  { ms: 200, major: false },
 ];
-const short = (ms: number) => ms.toPrecision(2);
 
 const SpeedChart = () => {
   const [active, setActive] = useState<number | null>(null);
   return (
     <figure className="rounded-lg border border-border p-5 sm:p-8">
       <figcaption>
-        <p className="font-semibold">Median time to import a block</p>
-        <p className="mt-1 text-sm text-muted-foreground">Milliseconds, log scale. Lower is faster.</p>
+        <p className="font-semibold">Block import score</p>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Weighted import time in milliseconds, log scale. Lower is faster.
+        </p>
       </figcaption>
 
       <div className="relative mt-6 [--label:5.5rem] sm:[--label:7.5rem]">
@@ -41,7 +42,7 @@ const SpeedChart = () => {
           ))}
         </div>
 
-        <ul aria-label="Median block import time by rank">
+        <ul aria-label="Block import score by rank">
           {speed.rows.map((r) => {
             const ours = r.name === "Jamixir";
             return (
@@ -72,7 +73,7 @@ const SpeedChart = () => {
                       className="tabular absolute top-1/2 -translate-y-1/2 whitespace-nowrap pl-3.5 text-sm font-semibold"
                       style={{ left: `${x(r.ms)}%` }}
                     >
-                      {short(r.ms)} ms
+                      {r.ms} ms
                     </span>
                   )}
                   {active === r.rank && (
@@ -110,9 +111,11 @@ const SpeedChart = () => {
       </div>
 
       <p className="mt-5 max-w-measure text-sm leading-relaxed text-muted-foreground">
-        Each node's median import time, averaged (geometric mean) over 8 sets of{" "}
-        <TextLink href={links.testVectors}>public test blocks</TextLink>. Measured on {speed.date} on one machine, each
-        node run alone from the build its team publishes for the JAM fuzzer. Other implementations are shown by rank.
+        Score of each of 8 sets of <TextLink href={links.testVectors}>public test blocks</TextLink>: 35% median, 25%
+        90th percentile, 20% mean, 10% 99th percentile and 10% standard deviation of the import time. The chart shows
+        their geometric mean. One machine, one node at a time: Jamixir's development build with the recompiler on{" "}
+        {speed.measured.jamixir}, the others' published fuzzer builds on {speed.measured.others}. Other
+        implementations are shown by rank.
       </p>
 
       <details className="mt-4 text-sm">
@@ -129,7 +132,7 @@ const SpeedChart = () => {
                 Node
               </th>
               <th scope="col" className={cn(table.th, "text-right")}>
-                Median, ms
+                Score, ms
               </th>
             </tr>
           </thead>
@@ -154,7 +157,7 @@ export const Speed = () => (
   <Section
     id="speed"
     title="One of the fastest JAM nodes"
-    intro="We timed ten JAM nodes on the same machine with the same test blocks: how long each takes to import a block. Jamixir came third."
+    intro="We timed ten JAM nodes on the same machine with the same test blocks: how long each takes to import a block. Jamixir came third, just behind second."
   >
     <div className="grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
       <SpeedChart />
